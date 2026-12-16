@@ -1,4 +1,4 @@
-USE db_CampusCafe;
+﻿USE db_CampusCafe;
 GO
 
 /* ---------- URUN (Ekle ve Listele zaten var) ---------- */
@@ -20,6 +20,9 @@ AS
 BEGIN
     IF EXISTS (SELECT 1 FROM SiparisDetay WHERE UrunID = @UrunID)
         THROW 50002, N'Bu ürün siparişlerde kullanıldığı için silinemez.', 1;
+
+    IF EXISTS (SELECT 1 FROM UrunIcerik WHERE UrunID = @UrunID)
+        THROW 50009, N'Bu ürün bir tarifte (içerik) kullanıldığı için silinemez.', 1;
 
     DELETE FROM Urun WHERE UrunID = @UrunID;
 END

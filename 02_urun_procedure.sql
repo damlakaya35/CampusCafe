@@ -1,5 +1,9 @@
-USE db_CampusCafe;
+﻿USE db_CampusCafe;
 GO
+
+/* ---------- URUN LISTELE / EKLE ----------
+   sp_UrunGuncelle ve sp_UrunSil tanimlari 01_urun_kategori_crud.sql icindedir.
+   Burada tekrar tanimlanmaz; boylece korumali surumler ezilmez. */
 
 CREATE OR ALTER PROCEDURE sp_UrunListele
 AS
@@ -21,27 +25,7 @@ BEGIN
 END
 GO
 
-CREATE OR ALTER PROCEDURE sp_UrunGuncelle
-    @UrunID INT, @Ad NVARCHAR(100), @Fiyat DECIMAL(8,2), @Stok INT,
-    @Icerik NVARCHAR(300), @UretimTarihi DATE, @KategoriID INT
-AS
-BEGIN
-    UPDATE Urun
-    SET Ad = @Ad, Fiyat = @Fiyat, Stok = @Stok, Icerik = @Icerik,
-        UretimTarihi = @UretimTarihi, KategoriID = @KategoriID
-    WHERE UrunID = @UrunID;
-END
-GO
-
-CREATE OR ALTER PROCEDURE sp_UrunSil
-    @UrunID INT
-AS
-BEGIN
-    DELETE FROM Urun WHERE UrunID = @UrunID;
-END
-GO
-
-EXEC sp_UrunListele;
-/*
-"ekle" buttuno basıncasp-urunekleyi çalıtıracak 
-/*
+/* ---------- TEST ---------- */
+-- EXEC sp_UrunEkle @Ad = N'Latte', @Fiyat = 90, @Stok = 25,
+--      @Icerik = N'Sut, espresso', @UretimTarihi = '2026-12-05', @KategoriID = 1;
+-- EXEC sp_UrunListele;
